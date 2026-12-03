@@ -1,6 +1,11 @@
 # Explorador de colaboración de Teams
 
-Aplicación web local para explorar cómo se conectan personas, equipos y departamentos en una organización simulada. Incluye **80 empleados ficticios, siete departamentos y 7.975 mensajes sintéticos** a lo largo de ocho semanas.
+El **Explorador de colaboración de Teams** es una aplicación web local para visualizar cómo se relacionan las personas dentro de una organización. Permite explorar la red en 3D, ver qué departamentos se comunican entre sí e identificar a las personas que actúan como puente entre áreas. Los filtros por cargo, tamaño de equipo y periodo ayudan a comparar perfiles similares y a distinguir los vínculos que van más allá de la línea de supervisión.
+
+La aplicación funciona sin conexión e incluye un caso simulado con 80 empleados, siete departamentos y 7.975 mensajes a lo largo de ocho semanas.
+
+<img width="1211" height="937" alt="git" src="https://github.com/user-attachments/assets/9bea84ea-2c6f-4d13-9092-30a09bcdb7ee" />
+
 
 ## Inicio rápido
 
@@ -34,4 +39,6 @@ En Windows puedes usar `py -3` en lugar de `python3`.
 
 ## Alcance
 
-La aplicación usa datos de demostración y funciona de forma autónoma. Está pensada para explorar patrones de comunicación, sin conexión con Microsoft Teams. La comparación con pares es descriptiva y el volumen de contactos por sí solo no mide productividad.
+**¿Quién conecta departamentos que apenas se comunican entre sí? ¿Qué personas colaboran fuera de su equipo y destacan frente a otras con responsabilidades similares?** El Explorador de colaboración de Teams convierte las interacciones entre empleados en un grafo 3D interactivo. Combina la red de contactos con el organigrama para distinguir los vínculos dentro del equipo de los que cruzan departamentos y quedan fuera de la línea de supervisión.
+
+La herramienta sirve para orientar un diagnóstico de colaboración, identificar posibles dependencias de personas clave y formular preguntas para contrastar con los equipos. El repositorio incluye una demostración que funciona en local con 80 empleados ficticios, siete departamentos y 7.975 mensajes sintéticos a lo largo de ocho semanas. Los datos de esta simulación pueden ser reemplazados por datos reales corporativos.
