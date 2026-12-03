@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Red de colaboración | Teams</title><link rel="stylesheet" href="estilos.css"><script defer src="datos.js"></script><script defer src="modelo.js"></script><script defer src="red3d.js"></script><script defer src="panel.js"></script></head>
+<body>
+<header><div class="header-inner"><p class="eyebrow">ANÁLISIS DE REDES ORGANIZATIVAS</p><h1>Red de colaboración</h1><p id="inventario"></p></div></header>
+<main>
+ <section class="card filtro" aria-labelledby="filtros-titulo">
+  <div class="section-line"><h2 id="filtros-titulo">Explorar colaboración</h2><button id="invertir" type="button">Invertir origen y destino</button></div>
+  <div class="filters">
+   <label>Origen<select id="origen"></select></label><label>Destino<select id="destino"></select></label>
+   <label>Vínculos<select id="vinculos"><option value="rec">Recíprocos en 3+ semanas</option><option value="all">Todos los observados</option></select></label>
+   <label>Ordenar personas por<select id="metrica"><option value="personas">Contactos distintos</option><option value="areas">Áreas externas alcanzadas</option><option value="mensajes">Mensajes</option></select></label>
+   <label>Desde<select id="desde"></select></label><label>Hasta<select id="hasta"></select></label>
+  </div>
+  <p class="nota">Origen selecciona a las personas del ranking. Destino delimita sus contactos. Los mensajes incluyen ambos sentidos.</p>
+ </section>
+ <section class="card red-total" aria-labelledby="titulo-red-total">
+  <div class="head"><h2 id="titulo-red-total">Red 3D de toda la empresa</h2>
+  <p>Cada nodo es una persona. El color identifica su departamento y el tamaño, su actividad con otras áreas.</p></div>
+  <div class="controles-red">
+   <label>Tamaño del nodo<select id="red3d-metrica"><option value="transversales">Contactos externos fuera de su equipo</option><option value="contactos">Contactos externos distintos</option><option value="mensajes">Mensajes externos enviados y recibidos</option></select></label>
+   <label>Conexiones visibles<select id="red3d-enlaces"><option value="transversales">Externas sin relación de supervisión</option><option value="externas">Entre departamentos</option><option value="todas">Todas, incluidas las internas</option></select></label>
+   <label>Resaltar persona<select id="red3d-persona"><option value="">Toda la empresa</option></select></label>
+  </div>
+  <div class="controles-red filtros-cargo">
+   <label>Nivel jerárquico<select id="red3d-nivel"><option value="">Todos los niveles</option><option value="manager">Manager</option><option value="middle">Mando intermedio</option><option value="empleado">Sin equipo a cargo</option></select></label>
+   <label>Tamaño del equipo total<select id="red3d-equipo"><option value="">Todos los tamaños</option><option value="0">Sin equipo</option><option value="1-3">1–3 personas</option><option value="4-6">4–6 personas</option><option value="7-12">7–12 personas</option><option value="13+">13 o más personas</option></select></label>
+   <label>Orden del ranking<select id="red3d-orden"><option value="transversales">Más contactos transversales</option><option value="diferencia">Mayor diferencia frente a sus pares</option></select></label>
+   <label class="casilla-red"><input type="checkbox" id="red3d-direccion"> Incluir Dirección General en el ranking</label>
+   <label class="casilla-red"><input type="checkbox" id="red3d-superior"> Solo personas por encima de sus pares</label>
+  </div>
+  <div class="rotacion-controles">
+   <button type="button" id="red3d-menos" aria-label="Alejar la red">−</button>
+   <button type="button" id="red3d-mas" aria-label="Acercar la red">+</button>
+   <button type="button" id="red3d-reinicio">Restablecer vista</button>
+   <a href="#indicadores">Ir al análisis por departamentos</a>
+  </div>
+  <canvas id="red3d-lienzo" tabindex="0" aria-label="Grafo 3D de empleados" aria-describedby="red3d-ayuda">Usa el selector de personas para consultar sus conexiones.</canvas>
+  <div class="pie-red">
+   <div id="red3d-leyenda" class="leyenda-red" aria-label="Colores por departamento"></div>
+   <p id="red3d-resumen" aria-live="polite"></p>
+   <p id="red3d-detalle" aria-live="polite">Selecciona un nodo para ver sus conexiones.</p>
+   <p id="red3d-ayuda" class="nota">Arrastra con el ratón o el dedo para rotar. También puedes usar las flechas del teclado sobre el grafo. El periodo y el filtro de recurrencia se aplican a toda la red.</p>
+   <h3 class="titulo-ranking-red">Colaboración transversal por cargo</h3>
+   <p class="nota">Un contacto transversal es una persona distinta de otro departamento que queda fuera de la línea de supervisión directa o indirecta. El equipo total cuenta a todos los subordinados, incluidos los indirectos.</p>
+   <p class="nota">La diferencia compara con la mediana de otros empleados del mismo nivel y tramo de equipo. Si hay menos de tres pares en el tramo, se usa el mismo nivel y se indica en la tabla. Dirección General tiene una función propia y queda sin referencia.</p>
+   <div class="scroll ranking-red-scroll" tabindex="0"><table aria-label="Ranking de colaboración transversal por cargo">
+    <thead><tr><th>Persona y cargo</th><th>Directos / total</th><th>Externos</th><th>Transversales</th><th>Referencia de pares</th><th>Diferencia</th></tr></thead>
+    <tbody id="red3d-ranking"></tbody>
+   </table></div>
+  </div>
+ </section>
+ <section id="indicadores" class="indicadores" aria-label="Indicadores del cruce"></section>
+ <div class="dos-col">
+  <section class="card"><div class="head"><h2>Personas que conectan las áreas</h2><p id="contexto-ranking"></p></div>
+   <div class="scroll" tabindex="0"><table><thead><tr><th>Persona</th><th class="num">Contactos</th><th class="num">Áreas ext.</th><th class="num">Mensajes</th></tr></thead><tbody id="ranking"></tbody></table></div>
+  </section>
+  <section class="card"><div class="head"><h2>Tendencia semanal</h2><p>Mensajes por semana del cruce seleccionado.</p></div><div id="tendencia" class="tendencia"></div></section>
+ </div>
+ <div class="dos-col detalle">
+  <section class="card"><div class="head"><div class="section-line"><h2 id="nombre-perfil">Red de la persona seleccionada</h2></div><p id="subperfil"></p></div>
+   <label class="persona">Persona<select id="persona"></select></label>
+   <div id="grafo" class="grafo"></div>
+   <div class="scroll contactos" tabindex="0"><table><thead><tr><th>Contacto</th><th>Área</th><th class="num">Enviados</th><th class="num">Recibidos</th></tr></thead><tbody id="contactos"></tbody></table></div>
+  </section>
+  <section class="card"><div class="head"><h2>Contactos por departamento</h2><p id="contexto-barras"></p></div><div id="barras" class="barras"></div></section>
+ </div>
+ <section class="card mapa"><div class="head"><h2>Mapa de colaboración entre áreas</h2><p>Vínculos distintos entre personas de cada par de áreas. Pulsa una celda para explorar ese cruce. La diagonal muestra vínculos internos.</p></div><div class="scroll" tabindex="0"><table id="matriz" class="matriz"></table></div><div class="nombres-areas" id="leyenda"></div></section>
+ <p class="nota pie">Datos sintéticos de chats 1:1. Para el filtro recurrente, ambas personas deben haberse escrito en el periodo seleccionado y haber tenido actividad en tres semanas distintas como mínimo.</p>
+ <noscript><p class="nota">Activa JavaScript en el navegador para usar el panel.</p></noscript>
+</main>
+</body>
+</html>
